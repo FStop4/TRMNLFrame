@@ -20,7 +20,7 @@ A landscape almanac screen for the [TRMNL Frame](https://trmnl.com/blog/introduc
 |---|---|---|
 | `data_base_url` | Frost data site root, no trailing slash | placeholder |
 | `zip` | ZIP for the frost lookup | 65101 |
-| `latitude`, `longitude` | Weather, soil temp, sun times | 38.58, -92.17 |
+| `lat_lon` | Location search or `lat,lon`; weather, soil temp, sun times | 38.58,-92.17 |
 | `region_label` | Panel title text | nearest station |
 | `photo_base_url` | Folder with `frame-N.jpg`; blank hides photos | blank |
 | `last_frost_override` / `first_frost_override` | Manual MM-DD | blank |

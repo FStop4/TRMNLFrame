@@ -13,7 +13,7 @@
 {% comment %}Photo: one of 3 per day by day of year. Blank photo_base_url shows a plain panel.{% endcomment %}
 {% assign pbase = cf.photo_base_url | default: "" | strip %}
 {% assign pn = today | modulo: 3 | plus: 1 %}
-{% assign credits = "Raphael Rychetsky|Dan Meyers|B S" | split: "|" %}{% assign pcredit = credits[pn | minus: 1] %}
+{% assign credits = "Raphael Rychetsky|Dan Meyers|B S" | split: "|" %}{% assign pi = pn | minus: 1 %}{% assign pcredit = credits[pi] %}
 {% assign lf = yr | append: "-" | append: lfv | date: "%j" | plus: 0 %}
 {% assign ff = yr | append: "-" | append: ffv | date: "%j" | plus: 0 %}
 {% assign lfd = yr | append: "-" | append: lfv | date: "%b %-d" %}
@@ -65,3 +65,9 @@
 {% for e in ev.events %}{% if e.f == 1 %}{% assign anchor = ff %}{% else %}{% assign anchor = lf %}{% endif %}{% assign d = e.w | times: 7 | plus: anchor | minus: today %}{% if d < -14 %}{% assign d = d | plus: 365 %}{% endif %}{% if d >= -14 and d <= 6 %}{% assign now_n = now_n | plus: 1 %}{% endif %}{% if d >= 7 and d < nd %}{% assign nd = d %}{% assign nn = e.n %}{% assign na = e.a %}{% endif %}{% endfor %}
 {% case na %}{% when 's' %}{% assign nal = "Start indoors" %}{% when 't' %}{% assign nal = "Transplant" %}{% when 'd' %}{% assign nal = "Direct sow" %}{% else %}{% assign nal = "Plan" %}{% endcase %}
 {% assign nw = nd | divided_by: 7 %}
+{% comment %}Next full and new moon (epoch seconds, approximate) and the monthly chore.{% endcomment %}
+{% assign dfull = 14.7653 | minus: mage %}{% if dfull < 0 %}{% assign dfull = dfull | plus: 29.530588 %}{% endif %}
+{% assign dnew = 29.530588 | minus: mage %}
+{% assign nf_s = dfull | times: 86400 | round | plus: ts %}{% assign nw_s = dnew | times: 86400 | round | plus: ts %}
+{% assign chores = 'Order seeds, sharpen tools, plan the beds.|Prune fruit trees; start slow seedlings indoors.|Sow peas and spinach once soil can be worked.|Harden off seedlings; set out cool-season crops.|Plant warm-season crops after the last frost.|Mulch beds, stake tomatoes, water deeply.|Water deeply in the morning; harvest often.|Sow fall crops and watch for pests.|Plant fall greens; save seed from your best plants.|Plant garlic; rake leaves into the compost.|Mulch garlic and greens with 3 in of straw.|Clean and oil tools; protect tender plants.' | split: '|' %}
+{% assign mi = ts | date: '%-m' | minus: 1 %}{% assign chore = chores[mi] %}
